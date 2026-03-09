@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majid Khan | AI Systems Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --navy: #0f172a;
+      --glass: rgba(255, 255, 255, 0.75);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      background-color: #f0f7ff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* INTERACTIVE BACKGROUND */
+    #bg-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; filter: blur(100px); opacity: 0.7;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #dbeafe 0%, #f0f7ff 50%);
+    }
+    .blob {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      animation: float 25s infinite alternate;
+    }
+    .blob1 { background: #3b82f6; top: -10%; left: -10%; }
+    .blob2 { background: #60a5fa; bottom: -10%; right: -10%; animation-delay: -5s; }
+    
+    @keyframes float {
+      from { transform: translate(0, 0) rotate(0deg); }
+      to { transform: translate(150px, 50px) rotate(30deg); }
+    }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 90px; padding: 0 8%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      position: sticky; top: 0; z-index: 1000;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .brand { display: flex; align-items: center; gap: 15px; }
+    .logo-img { height: 48px; width: auto; border-radius: 8px; }
+    .logo-text { font-weight: 800; font-size: 1.5rem; color: var(--primary); letter-spacing: -1px; }
+
+    nav ul { display: flex; list-style: none; gap: 30px; }
+    nav ul li a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+    nav ul li a:hover { color: var(--primary); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+    /* Hero */
+    .hero {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 120px 0; min-height: 70vh;
+    }
+    .hero-text { width: 60%; }
+    .hero-text h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; color: var(--navy); }
+    .hero-img-box { width: 35%; }
+    .hero-img-box img { width: 100%; border-radius: 40px; box-shadow: 0 40px 80px rgba(37,99,235,0.2); border: 4px solid white; }
+
+    /* Expertise */
+    .expertise-section {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 40px; padding: 60px;
+      margin: 40px 0;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+    }
+    .expertise-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; }
+    .expertise-content h2 { font-size: 2.5rem; margin-bottom: 25px; color: var(--primary); }
+    .expertise-content p { font-size: 1.1rem; line-height: 1.8; color: #334155; margin-bottom: 20px; }
+
+    .tag { background: white; color: var(--primary); padding: 8px 18px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(37,99,235,0.1); display: inline-block; margin: 5px; }
+
+    /* Project Cards */
+    .project-card {
+      background: white; border-radius: 35px; overflow: hidden;
+      margin-bottom: 50px; display: flex;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+      transition: 0.4s ease;
+    }
+    .project-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(37,99,235,0.1); }
+    .proj-img { width: 45%; object-fit: cover; }
+    .proj-info { width: 55%; padding: 50px; }
+
+    .btn {
+      display: inline-block; text-decoration: none; padding: 12px 28px; border-radius: 15px;
+      font-weight: 700; transition: 0.3s; margin-top: 20px; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(37,99,235,0.2); }
+    .btn-outline { border: 2.5px solid var(--primary); color: var(--primary); margin-left: 10px; }
+    .btn:hover { transform: scale(1.03); opacity: 0.9; }
+
+    /* Footer / Contact */
+    footer {
+      background: var(--navy); color: white; padding: 80px 0;
+      border-radius: 60px 60px 0 0; text-align: center; margin-top: 80px;
+    }
+    .contact-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; flex-wrap: wrap; }
+    .contact-item h4 { color: #60a5fa; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; }
+
+    @media (max-width: 900px) {
+      .hero, .expertise-grid, .project-card { flex-direction: column; text-align: center; }
+      .hero-text, .hero-img-box, .proj-img, .proj-info { width: 100%; }
+      .hero-text h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bg-canvas">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+  </div>
+
+  <nav>
+    <div class="brand">
+      <img src="photos/sm3.png" alt="SM3 Logo" class="logo-img">
+      <div class="logo-text">MAJID KHAN</div>
+    </div>
+    <ul>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#projects">Portfolio</a></li>
+      <li><a href="#upcoming">Upcoming</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1> <span style="color:var(--primary)">AIML Intern</span></h1>
+        <p style="font-size: 1.5rem; margin-bottom: 25px; font-weight: 500;">
+          Specialist in <span id="element" style="color:var(--primary)"></span>
+        </p>
+        <p style="color: #475569; font-size: 1.1rem;">Building end-to-end AI applications where Physics-driven logic meets modern Data Science. Expert in RAG, MLOps, and Computer Vision.</p>
+        <a href="#contact" class="btn btn-primary"></a>
+      </div>
+      <div class="hero-img-box">
+        <img src="photos/portfolio.png" alt="Majid Khan Portfolio Illustration">
+      </div>
+    </section>
+
+    <section id="expertise" class="expertise-section">
+      <div class="expertise-grid">
+        <div class="expertise-content">
+          <h2>Technical Expertise</h2>
+          <p>I bridge the gap between <strong>physics-based analytical thinking</strong> and modern Data Science. I approach complex AI problems with a unique perspective on mathematical modeling and system optimization.</p>
+          <p>I specialize in building <strong>full-stack AI applications</strong>. From architecting high-performance backends with <strong>FastAPI</strong> to crafting responsive <strong>React</strong> interfaces and engineering autonomous <strong>Agentic Workflows</strong>, I focus on creating systems that are production-ready.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 15px;">Stack</h4>
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
+          <span class="tag">Docker</span><span class="tag">OpenCV</span><span class="tag">LangChain</span>
+          <span class="tag">RAG Pipelines</span><span class="tag">Agentic AI</span>
+        </div>
+      </div>
+    </section>
+
+    <h2 style="font-size: 2.5rem; margin: 80px 0 40px; color: var(--navy);" id="projects">Technical Portfolio</h2>
+
+    <article class="project-card">
+      <img src="photos/omnibrief.png" class="proj-img" alt="OmniBrief">
+      <div class="proj-info">
+        <h3>OmniBrief PRO: Autonomous Research</h3>
+        <p>A multi-agent due-diligence engine designed to stream real-time intelligence logs using <strong>Server-Sent Events (SSE)</strong>.</p>
+        <a href="https://github.com/majiddkhan01-spec/OmniBrief" class="btn btn-primary">Source Code</a>
+        <a href="https://docs.google.com/document/d/1-NhywAD5OTQHDZph9yToGxAQ2MpAorsBwFhSuirGLY8" class="btn btn-outline">Documentation</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <img src="photos/attention.png" class="proj-img" alt="Attention Monitor">
+      <div class="proj-info">
+        <h3>Vision-Based Attention Monitoring</h3>
+        <p>Real-time analytics tool using <strong>MediaPipe Face Mesh</strong> to track eye-openness and head-pose thresholds for engagement scoring.</p>
+        <a href="https://github.com/majiddkhan01-spec/Classroom-Attention-Monitoring-System" class="btn btn-primary">Source Code</a>
+        <a href="https://docs.google.com/document/d/1DVBgmNIVfR_Xy3CfMNy-0qRKcR1H-_dnn94e_XLbG7s" class="btn btn-outline">Documentation</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <img src="photos/teaching_assistant.png" class="proj-img" alt="AI TA">
+      <div class="proj-info">
+        <h3>RAG AI Teaching Assistant</h3>
+        <p>A semantic search tool built with <strong>Ollama</strong> and <strong>Docker</strong> to retrieve precise course segments from video transcripts.</p>
+        <a href="https://github.com/majiddkhan01-spec/RAG-BASED-AI-TEACHING-ASSISTANT" class="btn btn-primary">Source Code</a>
+        <a href="https://docs.google.com/document/d/1Hb9aCT3OMJfRU7XWTc4b3L6Wxyah2wA0sumQZ2R-7H4" class="btn btn-outline">Documentation</a>
+      </div>
+    </article>
+
+    <section id="upcoming" style="background: var(--navy); color: white; padding: 80px; border-radius: 40px; margin-bottom: 100px; text-align: center;">
+      <h2 style="color: #60a5fa; margin-bottom: 20px;">Upcoming Project: Risk Arbitrage Engine</h2>
+      <p style="font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">Currently developing a multi-agent financial engine that processes global news sentiment and ticker volatility to identify market anomalies in real-time.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <h2 style="font-size: 2.2rem; margin-bottom: 40px;">Contact Details</h2>
+      <div class="contact-info">
+        <div class="contact-item"><h4>Email</h4><p>Majiddkhan01@gmail.com</p></div>
+        <div class="contact-item"><h4>Phone</h4><p>+91 7017252119</p></div>
+        <div class="contact-item"><h4>Location</h4><p>Noida, India</p></div>
+      </div>
+      <a href="https://www.linkedin.com/in/majid-khan-33913230a" class="btn btn-primary" style="background:#60a5fa; color:var(--navy)">LinkedIn Profile</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      document.body.style.setProperty('--x', (e.clientX / window.innerWidth) * 100 + '%');
+      document.body.style.setProperty('--y', (e.clientY / window.innerHeight) * 100 + '%');
+    });
+    new Typed('#element', {
+      strings: ['Agentic Workflows', 'RAG Architectures', 'Computer Vision', 'Full-Stack AI'],
+      loop: true, typeSpeed: 50, backSpeed: 30,
+    });
+  </script>
+</body>
+</html>
